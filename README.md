@@ -77,8 +77,9 @@ npm run dev      # http://localhost:3000
 
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Generate the search index and run a production build |
+| `npm run dev` | Start the Webpack development server (Markdown watch plugin) |
+| `npm run dev:turbo` | Opt in to Turbopack; the custom Webpack Markdown watch plugin is not used |
+| `npm run build` | Generate the search index, run ESLint, and build with Webpack |
 | `npm run start` | Start the production server |
 | `npm run test` | Run unit tests with Vitest |
 | `npm run lint` | Run ESLint |
@@ -163,3 +164,18 @@ MIT — see `LICENSE`. Replace the placeholder copyright with your name or organ
 ## Tiny Disclaimer
 
 Sazanami means “ripple.” If this starter somehow becomes a wave, please remember that it started as a very small Markdown file trying its best.
+
+### Optional pre-release agent discovery check
+
+Run `npm run generate:agent-search-index` and then `npm run check:agent-discovery`.
+Edit `agent-discovery-check.json` with public, intentionally expected literals for
+one exact locale and page path. Required phrases must occur in that entry;
+optional `forbidden` phrases must not occur. The sample checks the Japanese and
+English API path and environment-variable name published in this template.
+After editing the Markdown and expected values, run both commands before
+release. Exit code 1 means a configured check failed or the inputs are invalid;
+the CLI reports case and phrase numbers instead of printing page contents.
+
+This only checks normalized-whitespace, case-sensitive literal text in the
+generated index. It does not crawl live pages, measure search rankings, judge
+the factual meaning of text, or guarantee AI search citations or visibility.

@@ -1,0 +1,8 @@
+{
+  "checks": [
+    { "locale": "ja", "path": "/", "required": ["POST /api/agent/search"] },
+    { "locale": "en", "path": "/en/", "required": ["POST /api/agent/search"] },
+    { "locale": "ja", "path": "/contact/", "required": ["NEXT_PUBLIC_CONTACT_FORM_EMBED_URL"] },
+    { "locale": "en", "path": "/en/contact/", "required": ["NEXT_PUBLIC_CONTACT_FORM_EMBED_URL"] }
+  ]
+}

@@ -32,9 +32,6 @@ function watchContentDirPlugin() {
 }
 
 const nextConfig: NextConfig = {
-  eslint: {
-    dirs: ['.'],
-  },
   /** 親ディレクトリに別ロックファイルがあると Next が誤った workspace root を推測することがある */
   outputFileTracingRoot: configDir,
   poweredByHeader: false,

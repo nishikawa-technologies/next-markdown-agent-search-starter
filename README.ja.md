@@ -77,8 +77,9 @@ npm run dev      # http://localhost:3000
 
 | コマンド | 説明 |
 | --- | --- |
-| `npm run dev` | 開発サーバーを起動 |
-| `npm run build` | 検索インデックス生成後に本番ビルド |
+| `npm run dev` | Webpack 開発サーバー（Markdown 監視プラグインあり）を起動 |
+| `npm run dev:turbo` | Turbopack を使用（Webpack 独自の Markdown 監視プラグインは無効） |
+| `npm run build` | 検索インデックス生成・ESLint 実行後に Webpack 本番ビルド |
 | `npm run start` | 本番サーバーを起動 |
 | `npm run test` | Vitest でユニットテストを実行 |
 | `npm run lint` | ESLint を実行 |
@@ -163,3 +164,16 @@ MIT — `LICENSE` を参照。公開前に、プレースホルダの Copyright 
 ## 小さな但し書き
 
 Sazanami は「さざなみ」です。もしこのスターターがいつか大波になったら、最初は一生懸命な小さな Markdown ファイルだったことを思い出してください。
+
+### 任意の公開前エージェント発見性チェック
+
+`npm run generate:agent-search-index` の後に `npm run check:agent-discovery`
+を実行します。`agent-discovery-check.json` に公開情報の期待語句
+（`required`）、残してはならない旧語句（任意の `forbidden`）、厳密な
+ロケールとページパスを設定してください。例は日英のAPIパスと環境変数名です。
+Markdownや期待値を変更したら公開前に両コマンドを実行し、終了コード1は
+要確認または入力不備として扱います（本文をログに出さず検査番号を表示）。
+
+生成索引の文字列チェックのみです。空白の正規化を行いますが大文字小文字は
+区別します。ライブサイトの巡回、意味の正しさ、検索順位、AIによる引用や
+掲載の保証は行いません。

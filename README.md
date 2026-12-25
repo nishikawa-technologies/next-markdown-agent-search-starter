@@ -179,3 +179,11 @@ the CLI reports case and phrase numbers instead of printing page contents.
 This only checks normalized-whitespace, case-sensitive literal text in the
 generated index. It does not crawl live pages, measure search rankings, judge
 the factual meaning of text, or guarantee AI search citations or visibility.
+
+### Optional local route coverage check
+
+After running `npm run generate:agent-search-index`, run `npm run check:agent-coverage`. It compares the registered content routes and indexable routes in the local sitemap with the generated `agent-search-index.json`. Missing, duplicate, unexpected, or inconsistent locale/path/ID/source-kind entries cause exit code 1. This complements the literal checks. Discovery documents and localized news-list pages are intentionally excluded.
+
+No external network or AI service is needed. This does not crawl deployed pages, check content freshness or meaning, or evaluate AI answers, citations, or search rankings. A dynamic route omitted by both shared content readers may not be detected.
+
+Local production-build QA: when localhost resolves to loopback only, run `npm run start -- -H localhost -p 3000` and access `http://localhost:3000`. Verify the listener is loopback-only. [Next.js issue #94745](https://github.com/vercel/next.js/issues/94745) documents a rewrite-origin mismatch with explicit IP loopback binds; this QA workaround is not an upstream fix or a hosting guarantee.
